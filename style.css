@@ -1,0 +1,776 @@
+
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+body {
+    background-color: #f4f7fa; 
+    color: #1e293b;
+    padding: 40px 20px 0 20px; /* Remove o padding de baixo para o footer encostar no final */
+    display: flex;
+    flex-direction: column; /* Organiza header, conteúdo e footer em linha vertical */
+    align-items: center; /* Centraliza os blocos principais */
+    min-height: 100vh; /* Garante que o body ocupe no mínimo a altura total da tela */
+}
+
+.cabecalho {
+    width: 100%;
+    top: 0;
+    left: 0;
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(244, 247, 250, 0.85); /* Fundo semi-transparente para o blur */
+    box-shadow: 0 12px 20px #0000000d;
+    padding: 8px 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.imgLogo{
+    display: flex;
+    align-items: center;
+}
+
+.imgLogo h1{
+    font-size: 22px;
+    font-weight: 500;
+}
+.imgLogo img{
+    height: 60px;
+    width: 60px;
+}
+span{
+    color: #ff5500;
+    font-weight: bold;
+}
+/* Menu horizontal do Desktop */
+.menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 24px;
+    margin-right: 30px;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: #242424;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.25s ease;
+}
+
+.menu li a:hover {
+    color: #ff5500;
+    font-weight: 600;
+}
+.btnLogin{
+    background-color: #ff5500;
+    color: #f4f7fa;
+    border: none;
+    border-radius: 3px;
+    padding: 7px 15px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btnLogin:hover{
+    background-color: #8a2e00;
+}
+
+/* Ícone de menu hambúrguer escondido por padrão no Desktop */
+.menuHamburguer {
+    margin-right: 10px;
+    display: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #1e293b;
+    transition: transform 0.2s;
+}
+
+.menuHamburguer:active {
+    transform: scale(0.9);
+}
+.btn-lupa-mobile{
+    display: none;
+}
+
+/* ==========================================================================
+   3. BARRA DE PESQUISA (MANTIDA NO TOP/CENTER)
+   ========================================================================== */
+.pesquisa-container {
+    display: flex;
+    justify-content: center; 
+    width: 100%;
+    max-width: 380px; /* Largura reduzida para visual elegante e simétrico */
+}
+
+.pesquisa {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+/* Ícone de lupa posicionado de forma absoluta dentro do input */
+.busca-icone {
+    position: absolute;
+    left: 16px;
+    color: #64748b;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.pesquisa input {
+    width: 100%;
+    /* 45px na esquerda garante que o placeholder afaste do ícone */
+    padding: 11px 20px 11px 45px; 
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px; 
+    outline: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px #0000000a;
+}
+
+.pesquisa input:focus {
+    border-color: #ff5500;
+    box-shadow: 0 0 0 4px rgba(255, 59, 59, 0.15);
+}
+
+/* ==========================================================================
+   4. CONTEÚDO PRINCIPAL & ESTRUTURA DO BLOG
+   ========================================================================== */
+   .conteudo-principal {
+    width: 100%;
+    max-width: 1500px; 
+    margin-top: 100px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    flex: 1 0 auto; /* Faz essa seção crescer e empurrar o footer para baixo */
+}
+
+.catalogo-header {
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.catalogo-header h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.25rem;
+    color: #64748b;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+}
+
+.catalogo-header h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.catalogo-header h2 i {
+    font-size: 20px;
+    color: #ff5500;
+}
+
+/* Grid de postagens (Desktop: auto-layout fluido) */
+.itens-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; /* Reduzido ligeiramente de 24px para 20px para os cards respirarem melhor em 4 colunas */
+    width: 100%;
+    max-width: 1500px; 
+}
+
+/* ==========================================================================
+   5. CARDS DE POSTAGENS (MÍDIA E TEXTO)
+   ========================================================================== */
+.card-item {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px; /* Cantos arredondados mais modernos e suaves */
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px #00000005;
+    transition: 0.3s;
+}
+.card-item:hover{
+    box-shadow: 0 4px 10px #ff3b3b3d;
+}
+
+/* Container de mídia fixa */
+.container-foto {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    background-color: #000000; /* Fundo preto esconde barras laterais de vídeos */
+    position: relative;
+    transition: 0.3s;
+}
+.container-foto:hover{
+    transform: scale(1.02);
+}
+
+/* Se aplica a imagens, vídeos ou iframes de forma unificada */
+.foto-produto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: none;
+    transition: transform 0.5s ease;
+}
+
+.info-produto {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz o conteúdo esticar uniformemente */
+}
+
+.nome-produto {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.4;
+}
+
+.sem-resultados {
+    text-align: center;
+    font-size: 16px;
+    color: #64748b;
+    grid-column: 1 / -1;
+    padding: 40px 0;
+}
+
+/* ==========================================================================
+   6. MODAL DO MENU MOBILE (DIREITA PARA ESQUERDA)
+   ========================================================================== */
+.modal-navegacao {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a66; /* Backdrop escurecido leve */
+    z-index: 2000;
+    display: flex;
+    justify-content: flex-end; 
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    backdrop-filter: blur(4px);
+}
+
+.modal-conteudo {
+    width: 80%;
+    max-width: 300px;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: -6px 0 26px #0000001f;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%); /* Começa fora da tela na direita */
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ativado pelo Javascript */
+.modal-navegacao.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-navegacao.active .modal-conteudo {
+    transform: translateX(0); /* Entra deslizando */
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 32px;
+}
+
+.btn-fechar {
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #242424;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.menu-modal-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-modal-links li a {
+    text-decoration: none;
+    font-size: 16px;
+    color: #0f172a;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%; /* Garante que o link ocupe toda a largura disponível */
+    
+    padding: 12px 0;
+    transition: color 0.2s;
+}
+
+.menu-modal-links li a:hover {
+    color: #ff3b3b;
+}
+/* ==========================================================================
+   TAG DE POSTAGEM FIXADA
+   ========================================================================== */
+   .tag-fixado {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #ff5500; /* Mesma cor do tema Yeshua */
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10; /* Garante que fique por cima da imagem/vídeo */
+    box-shadow: 0 2px 8px #0000004d;
+    letter-spacing: 0.5px;
+}
+
+.tag-fixado i {
+    font-size: 12px;
+    transform: rotate(45deg); /* Dá uma leve inclinada no alfinete para parecer fixado */
+}
+/* ==========================================================================
+   TEMPO DECORRIDO DA POSTAGEM
+   ========================================================================== */
+   .tempo-postagem {
+    font-size: 15px;
+    color: #7d8a9b; /* Cor cinza suave */
+    font-weight: 500;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px; /* Espaço entre o ícone de relógio e o texto */
+}
+
+/* Ajuste rápido para celulares */
+@media (max-width: 768px) {
+    .tempo-postagem {
+        font-size: 12px !important;
+    }
+}
+/* ==========================================================================
+   8. RODAPÉ (FOOTER)
+   ========================================================================== */
+   .rodape {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 30px 20px;
+    margin-top: 60px; /* Distância segura caso o grid tenha muitos itens */
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 -4px 12px #00000005;
+    flex-shrink: 0; /* Impede o rodapé de encolher */
+}
+
+.rodape-conteudo {
+    width: 100%;
+    max-width: 1500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.rodape-info p {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.rodape-endereco {
+    margin-top: 4px;
+    font-size: 13px !important;
+}
+
+.rodape-endereco i {
+    color: #ff3b3b;
+    margin-right: 6px;
+}
+
+.link-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: #f4f7fa;
+    transition: all 0.25s ease;
+}
+
+.link-instagram i {
+    font-size: 18px;
+    color: #e1306c; /* Cor clássica do Instagram */
+}
+
+.link-instagram:hover {
+    background-color: #0f172a;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Ajuste responsivo para celulares */
+@media (max-width: 768px) {
+    .rodape {
+        margin-top: 40px;
+        padding: 24px 15px;
+    }
+    
+    .rodape-conteudo {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .rodape-info p {
+        font-size: 12px;
+    }
+    
+    .link-instagram {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+    .tag-fixado {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: #ff5500; /* Mesma cor do tema Yeshua */
+        color: #ffffff;
+        font-size: 7px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 3px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        z-index: 10; /* Garante que fique por cima da imagem/vídeo */
+        box-shadow: 0 2px 8px #0000004d;
+        letter-spacing: 0.5px;
+    }
+    
+    .tag-fixado i {
+        font-size: 12px;
+        transform: rotate(45deg); /* Dá uma leve inclinada no alfinete para parecer fixado */
+    }
+}
+/* ==========================================================================
+   9. ESTILIZAÇÃO DA AGENDA SEMANAL (2 COLUNAS DESKTOP / 1 COLUNA MOBILE)
+   ========================================================================== */
+   .agenda-semana {
+    width: 100%;
+    max-width: 1600px;
+    margin-top: 60px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.agenda {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.agenda h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.agenda h2 i {
+    font-size: 24px;
+    color: #ff5500;
+}
+
+/* Grid da Agenda: Configurado em 2 colunas largas no Computador */
+.agenda-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    width: 100%;
+}
+
+/* Card da Agenda */
+.agenda-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px #00000008;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.agenda-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 59, 59, 0.12);
+}
+
+/* Container de fotos largas da Agenda */
+.agenda-container-foto {
+    width: 100%;
+    height: 370px; /* Mantém a imagem alta e impactante no computador */
+    overflow: hidden;
+    background-color: #f1f5f9;
+}
+
+.agenda-foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+    display: block;
+}
+
+/* Bloco de conteúdo informativo */
+.agenda-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-grow: 1;
+}
+
+.agenda-texto {
+    font-size: 16px;
+    color: #334155;
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: pre-line; /* Preserva quebras de linha caso coloque textos longos */
+}
+
+/* Botão de links associados */
+.agenda-btn-link {
+    align-self: flex-start;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.agenda-btn-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   ADICIONADO AO REGISTRO DOS MEDIA QUERIES EXISTENTES (MÓVEL / ATÉ 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .agenda h2 {
+        font-size: 22px;
+    }
+
+    /* Modifica a Agenda para 1 coluna larga (uma embaixo da outra) */
+    .agenda-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* Reduz proporcionalmente a altura da imagem no mobile para não quebrar o scroll */
+    .agenda-container-foto {
+        height: 180px;
+    }
+
+    .agenda-info {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .agenda-texto {
+        font-size: 14px;
+    }
+
+    .agenda-btn-link {
+        font-size: 13px;
+    }
+}
+
+ /* ==========================================================================
+   7. MEDIA QUERIES (DISPOSITIVOS MÓVEIS / CELULARES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+    .menu {
+        display: none !important; 
+    }
+    
+    .cabecalho {
+        padding: 10px 2px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* Empurra o H1 para a esquerda e os controles para a direita */
+        flex-wrap: wrap; /* Permite que a barra de pesquisa ocupe a linha de baixo ao expandir */
+    }
+    .imgLogo{
+        margin-left: 7px;
+    }
+    .imgLogo h1{
+        font-size: 16px;
+    }
+    .imgLogo img{
+        height: 50px;
+        width: 60px;
+    }
+    .btnLogin{
+        font-size: 15px;
+        padding: 10px 15px;
+    }
+    
+    /* Agrupador dos botões da direita (Lupa + Hamburguer) */
+    .controles-mobile {
+        display: flex;
+        align-items: center;
+        gap: 20px; /* Espaçamento ideal entre a lupa e o hambúrguer */
+    }
+
+    .menuHamburguer {
+        display: block; /* Revela botão de três linhas */
+    }
+    
+    .btn-lupa-mobile {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 18px;
+        color: #1e293b;
+        cursor: pointer;
+        padding: 4px;
+        transition: transform 0.2s;
+    }
+
+    .btn-lupa-mobile:active {
+        transform: scale(0.85);
+    }
+
+    /* --- CONTAINER DA PESQUISA EXPANSÍVEL --- */
+    .pesquisa-container {
+        width: 100%;
+        max-width: 100%; 
+        order: 3; /* Garante que fique na linha de baixo de todo o resto */
+        
+        /* Estado Inicial: Oculto, invisível e sem altura para não empurrar o conteúdo */
+        opacity: 0;
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+        margin-top: 0;
+        
+        /* O segredo da transição suave está aqui */
+        transition: opacity 0.3s ease, visibility 0.3s ease, height 0.3s ease, margin-top 0.3s ease;
+    }
+    
+    /* Estado Ativo: Quando clicado via JS */
+    .pesquisa-container.ativo {
+        opacity: 1 !important;
+        visibility: visible !important;
+        height: 46px !important; /* Altura fixa ideal ganha valor para o efeito acontecer */
+        margin-top: 12px !important; /* Afastamento do topo suave */
+    }
+    
+    .pesquisa-container .pesquisa input {
+        width: 100% !important;
+        transition: none !important; /* Trava totalmente qualquer expansão ou esticamento lateral */
+    }
+
+    .conteudo-principal {
+        margin-top: 80px;
+    }
+
+    .catalogo-header h1 {
+        font-size: 1rem;
+        margin-bottom: 16px;
+    }
+
+    .catalogo-header h2 {
+        font-size: 22px;
+    }
+
+    /* --- AJUSTE EM 2 COLUNAS PROFISSIONAIS MOBILE --- */
+    .itens-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px; 
+    }
+
+    .container-foto {
+        height: 230px; 
+    }
+
+    .info-produto {
+        padding: 10px; 
+    }
+
+    .nome-produto {
+        font-size: 13px; 
+        line-height: 1.3;
+    }
+
+    .info-produto p {
+        font-size: 11px !important;
+        margin-top: 4px !important;
+        line-height: 1.4;
+    }
+
+    .info-produto a {
+        font-size: 13px !important;
+        margin-top: 8px !important;
+    }
+}

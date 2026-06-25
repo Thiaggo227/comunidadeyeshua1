@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>Comunidade Yeshua - Conta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           ESTILIZAÇÃO MODERNA E ANTI-EXPANSÃO (TRAVADO PARA MOBILE)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            /* Impede que padding ou borders "vazem" a largura */
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            transition: none !important;
+            /* Desativa qualquer animação estrutural ou de tamanho */
+        }
+
+        /* Transições suaves exclusivas para efeitos de cores (sem alterar tamanhos) */
+        input,
+        button,
+        a,
+        i {
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+        }
+
+        body {
+            background-color: #f4f7fa;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            /* Largura máxima fixa e segura para o card */
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        .logo-login {
+            margin-bottom: 24px;
+        }
+
+        .logo-login h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+            text-transform: uppercase;
+        }
+
+        .logo-login span {
+            color: #ff5500;
+            /* Cor padrão de destaque */
+        }
+
+        .login-container h2 {
+            font-size: 20px;
+            margin-bottom: 24px;
+            color: #334155;
+        }
+
+        /* --- ESTRUTURA DOS INPUTS PROTEGIDA --- */
+        .form-group {
+            width: 100%;
+            max-width: 100%;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #64748b;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Ícones Fixos à Esquerda */
+        .input-wrapper>i:not(.icone-olho) {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .input-wrapper input {
+            width: 100% !important;
+            /* Absolutamente travado em 100% da largura interna */
+            max-width: 100%;
+            padding: 12px 14px 12px 42px;
+            font-size: 15px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            color: #1e293b;
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #ff5500;
+            background-color: #ffffff;
+        }
+
+        /* --- BOTÃO MOSTRAR/ESCONDER SENHA (OLHO) --- */
+        .input-wrapper .icone-olho {
+            position: absolute;
+            right: 14px;
+            /* Posicionado rigidamente à direita */
+            left: auto !important;
+            /* Anula heranças do ícone da esquerda */
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .input-wrapper .icone-olho:hover {
+            color: #ff5500;
+        }
+
+        /* Proteção extra para o texto digitado não passar por baixo do olho */
+        #input-senha {
+            padding-right: 42px !important;
+        }
+
+        /* --- BOTÃO DE SUBMISSÃO --- */
+        .btn-submit {
+            width: 100% !important;
+            max-width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            background-color: #ff5500;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #e04b00;
+        }
+
+        /* --- ALTERNAR MODO (LOGIN / CADASTRO) --- */
+        .alternar-modo {
+            margin-top: 24px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .alternar-modo a {
+            color: #ff5500;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .alternar-modo a:hover {
+            text-decoration: underline;
+        }
+
+        /* Controle Dinâmico */
+        .campo-cadastro {
+            display: block;
+        }
+
+        .escondido {
+            display: none !important;
+            /* Oculta sem quebrar ou expandir a tela */
+        }
+        /* ==========================================================================
+   ESTILIZAÇÃO DO MODAL DE FEEDBACK (MODERNO)
+   ========================================================================== */
+.modal-container-feedback {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px); /* Desfoca o fundo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-card-feedback {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 380px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    animation: surgindo 0.3s ease-out;
+}
+
+@keyframes surgindo {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.escondido-modal {
+    display: none !important;
+}
+
+/* Ícone em Círculo */
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+
+.icon-success { background-color: #dcfce7; color: #22c55e; }
+.icon-error { background-color: #fee2e2; color: #ef4444; }
+
+.modal-card-feedback h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+.modal-card-feedback p {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Botão do Modal */
+#btn-fechar-modal {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff5500;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btn-fechar-modal:hover {
+    background-color: #e04b00;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="logo-login">
+            <h1>YESHUA <span>CONTA</span></h1>
+        </div>
+
+        <h2 id="titulo-tela">Criar sua Conta</h2>
+
+        <form id="form-auth" onsubmit="event.preventDefault();">
+            <div class="form-group campo-cadastro" id="grupo-nome">
+                <label for="input-nome">Nome Completo</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="input-nome" placeholder="Seu nome">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="input-email">E-mail</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="input-email" placeholder="exemplo@email.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="input-senha">Senha</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="input-senha" placeholder="Sua senha" required>
+                    <i class="fa-solid fa-eye icone-olho" id="btn-toggle-senha"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btn-acao">Cadastrar</button>
+        </form>
+
+        <div class="alternar-modo">
+            <span id="texto-alternar">Já tem uma conta?</span>
+            <a href="#" id="link-alternar">Entrar</a>
+        </div>
+    </div>
+
+    <div id="modal-feedback" class="modal-container-feedback escondido-modal">
+        <div class="modal-card-feedback">
+            <div id="feedback-icon" class="icon-circle">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="feedback-titulo">Sucesso!</h3>
+            <p id="feedback-mensagem">Sua ação foi realizada com sucesso.</p>
+            <button id="btn-fechar-modal">Continuar</button>
+        </div>
+    </div>
+
+    <script>const SUPABASE_URL = "https://vaeuguebnpgaxbtywfmj.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_eRz5ZMiOw-RdniNA7_55Kg_M6pMd-ha";
+        
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const formAuth = document.getElementById('form-auth');
+        const linkAlternar = document.getElementById('link-alternar');
+        const tituloTela = document.getElementById('titulo-tela');
+        const grupoNome = document.getElementById('grupo-nome');
+        const btnAcao = document.getElementById('btn-acao');
+        const textoAlternar = document.getElementById('texto-alternar');
+        
+        const btnToggleSenha = document.getElementById('btn-toggle-senha');
+        const inputSenha = document.getElementById('input-senha');
+        
+        // Elementos do Modal de Feedback
+        const modalFeedback = document.getElementById('modal-feedback');
+        const feedbackTitulo = document.getElementById('feedback-titulo');
+        const feedbackMensagem = document.getElementById('feedback-mensagem');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const btnFecharModal = document.getElementById('btn-fechar-modal');
+        
+        let modoCadastro = true;
+        
+        // ==========================================================================
+        // FUNÇÃO PARA ATUALIZAR A INTERFACE VISUAL (LOGIN VS CADASTRO)
+        // ==========================================================================
+        function atualizarInterface() {
+            if (modoCadastro) {
+                tituloTela.innerText = "Criar sua Conta";
+                btnAcao.innerText = "Cadastrar";
+                textoAlternar.innerText = "Já tem uma conta?";
+                linkAlternar.innerText = "Entrar";
+                grupoNome.classList.remove('escondido');
+                document.getElementById('input-nome').required = true;
+            } else {
+                tituloTela.innerText = "Acessar Conta";
+                btnAcao.innerText = "Entrar";
+                textoAlternar.innerText = "Não tem uma conta?";
+                linkAlternar.innerText = "Cadastre-se";
+                grupoNome.classList.add('escondido');
+                document.getElementById('input-nome').required = false;
+            }
+        }
+        
+        // ==========================================================================
+        // FUNÇÕES DO MODAL DE FEEDBACK
+        // ==========================================================================
+        function mostrarModal(tipo, titulo, mensagem) {
+            feedbackTitulo.innerText = titulo;
+            feedbackMensagem.innerText = message = mensagem;
+            
+            if (tipo === 'sucesso') {
+                feedbackIcon.className = 'icon-circle icon-success';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+            } else {
+                feedbackIcon.className = 'icon-circle icon-error';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            }
+        
+            modalFeedback.classList.remove('escondido-modal');
+        }
+        
+        btnFecharModal.addEventListener('click', () => {
+            modalFeedback.classList.add('escondido-modal');
+        });
+        
+        // ==========================================================================
+        // 1. ALTERNAR MANUALMENTE ENTRE LOGIN E CADASTRO
+        // ==========================================================================
+        linkAlternar.addEventListener('click', (e) => {
+            e.preventDefault();
+            modoCadastro = !modoCadastro;
+            formAuth.reset();
+            atualizarInterface();
+        });
+        
+        // ==========================================================================
+        // 2. MOSTRAR / ESCONDER SENHA (OLHO)
+        // ==========================================================================
+        btnToggleSenha.addEventListener('click', () => {
+            const tipoAtual = inputSenha.getAttribute('type');
+            if (tipoAtual === 'password') {
+                inputSenha.setAttribute('type', 'text');
+                btnToggleSenha.classList.remove('fa-eye');
+                btnToggleSenha.classList.add('fa-eye-slash');
+            } else {
+                inputSenha.setAttribute('type', 'password');
+                btnToggleSenha.classList.remove('fa-eye-slash');
+                btnToggleSenha.classList.add('fa-eye');
+            }
+        });
+        
+        // ==========================================================================
+        // 3. ENVIO DO FORMULÁRIO COM TRANSIÇÃO AUTOMÁTICA APÓS CADASTRO
+        // ==========================================================================
+        formAuth.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('input-email').value.trim().toLowerCase();
+            const senhaPura = document.getElementById('input-senha').value;
+            const nome = document.getElementById('input-nome').value.trim();
+        
+            if (senhaPura.length < 6) {
+                mostrarModal('erro', 'Senha muito curta', 'A senha deve conter no mínimo 6 caracteres.');
+                return;
+            }
+        
+            const senhaCriptografada = CryptoJS.SHA256(senhaPura).toString();
+        
+            if (modoCadastro) {
+                // --- FLUXO DE CADASTRO ---
+                const { data: usuarioExistente } = await supabaseClient
+                    .from('usuarios')
+                    .select('email')
+                    .eq('email', email)
+                    .maybeSingle();
+        
+                if (usuarioExistente) {
+                    mostrarModal('erro', 'E-mail Duplicado', 'Este e-mail já está cadastrado em nossa plataforma.');
+                    return;
+                }
+        
+                const { error } = await supabaseClient
+                    .from('usuarios')
+                    .insert([{ nome: nome, email: email, senha: senhaCriptografada }]);
+        
+                if (error) {
+                    mostrarModal('erro', 'Ops!', 'Erro ao cadastrar: ' + error.message);
+                    console.error(error);
+                } else {
+                    mostrarModal('sucesso', 'Cadastro Realizado!', 'Sua conta foi criada. Insira seus dados agora para entrar.');
+                    formAuth.reset();
+                    
+                    // MUDANÇA PRÁTICA AQUI: Altera para o modo de login automaticamente
+                    modoCadastro = false;
+                    atualizarInterface();
+                }
+            } else {
+                // --- FLUXO DE LOGIN ---
+                const { data: usuario, error } = await supabaseClient
+                    .from('usuarios')
+                    .select('*')
+                    .eq('email', email)
+                    .eq('senha', senhaCriptografada)
+                    .maybeSingle();
+        
+                if (error || !usuario) {
+                    mostrarModal('erro', 'Acesso Negado', 'E-mail ou senha incorretos. Verifique suas credenciais.');
+                } else {
+                    mostrarModal('sucesso', `Olá, ${usuario.nome}!`, 'Login realizado com sucesso. Redirecionando...');
+                    
+                    localStorage.setItem('usuarioLogado', JSON.stringify({ nome: usuario.nome, email: usuario.email }));
+        
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

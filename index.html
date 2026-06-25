@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidade Católica Yeshua</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="imgLogo">
+            <img src="images/logo_yeshua_semfundo.png" alt="">
+            <h1>COMUNIDADE <span>YESHUA</span></h1>
+        </div>
+
+        <div class="controles-mobile">
+            <button id="btn-revelar-pesquisa" class="btn-lupa-mobile">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <div class="menuHamburguer">
+                <i class="fa-solid fa-bars botao-menu"></i>
+            </div>
+        </div>
+
+        <div id="pesquisa-expansivel" class="pesquisa-container">
+            <div class="pesquisa">
+                <i class="fa-solid fa-magnifying-glass busca-icone"></i>
+                <input type="text" id="input-pesquisa" placeholder="Pesquise loucos por Jesus...">
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li><a href="#">INÍCIO</a></li>
+            <li><a href="#grid-itens">EVENTOS</a></li>
+            <li><a href="#footer">CONTATOS</a></li>
+            <li><a href="#">SOBRE</a></li>
+            <button class="btnLogin" id="btnLogin"><i class="fa-solid fa-user"></i> CONTA</button>
+        </ul>
+    </header>
+
+    <section class="conteudo-principal">
+        <header class="catalogo-header">
+            <h1>"Curar uma geração através do amor e misericórdia de Jesus"</h1>
+            <h2>BLOG & AVISOS <i class="fa-solid fa-bullhorn"></i></h2>
+        </header>
+    
+        <div id="grid-itens" class="itens-grid"></div>
+    </section>
+
+    <section class="agenda-semana">
+        <div class="agenda">
+            <h2>AGENDA SEMANAL <i class="fa-solid fa-calendar-days"></i></h2>
+        </div>
+
+        <div id="grid-agenda" class="agenda-grid"></div>
+    </section>
+
+    <div id="modal-menu" class="modal-navegacao">
+        <div class="modal-conteudo">
+            <div class="modal-topo">
+                <button id="btn-fechar-menu" class="btn-fechar">FECHAR</button>
+            </div>
+            <ul class="menu-modal-links">
+                <li><a href="#">Início <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#">Eventos <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#footer">Contato <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="#">Sobre <i class="fa-solid fa-chevron-right"></i></a></li>
+                <button class="btnLogin" id="btnLoginMobile"><i class="fa-solid fa-user"></i> Conta</button>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="rodape" id="footer">
+        <div class="rodape-conteudo">
+            <div class="rodape-info">
+                <p>&copy; 2026 Comunidade Católica Yeshua. Todos os direitos reservados.</p>
+                <p class="rodape-endereco"><i class="fa-solid fa-location-dot"></i> Rua Gralha Azul, 388 - Londrina, PR</p>
+            </div>
+            <div class="rodape-redes">
+                <a href="https://www.youtube.com/@comunidadecatolicayeshua" target="_blank" rel="noopener noreferrer" class="link-instagram">
+                    <i class="fa-brands fa-youtube"></i> comunidadecatolicayeshua
+                </a>
+                <a href="https://www.instagram.com/comunidadecatolicayeshua/#" target="_blank" rel="noopener noreferrer" class="link-instagram">
+                    <i class="fa-brands fa-instagram"></i> @comunidadecatolicayeshua
+                </a>
+                <a href="https://www.instagram.com/missaoyeshuaibipora/#" target="_blank" rel="noopener noreferrer" class="link-instagram">
+                    <i class="fa-brands fa-instagram"></i> @missaoyeshuaibipora
+                </a>
+                <a href="https://www.instagram.com/missaoyeshuaporecatu/#" target="_blank" rel="noopener noreferrer" class="link-instagram">
+                    <i class="fa-brands fa-instagram"></i> @missaoyeshuaporecatu
+                </a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
